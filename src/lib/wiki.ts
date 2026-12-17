@@ -5,6 +5,7 @@ import { getPdfEntries } from './pdfs';
 export type SectionKey =
   | 'concepts'
   | 'courses'
+  | 'dsa'
   | 'projects'
   | 'papers'
   | 'cheatsheets'
@@ -23,6 +24,13 @@ export type DocFrontmatter = {
   tags?: string[];
   related?: string[];
   draft?: boolean;
+  // DSA problem metadata (optional; other sections ignore it)
+  pattern?: string;
+  difficulty?: string;
+  source?: string;
+  leetcode?: string;
+  status?: string;
+  last_reviewed?: string | Date | null;
 };
 
 export type DocEntry = {
@@ -36,6 +44,12 @@ export type DocEntry = {
   tags: string[];
   related: string[];
   draft: boolean;
+  pattern: string;
+  difficulty: string;
+  source: string;
+  leetcode: string;
+  status: string;
+  lastReviewed: string;
   filePath: string;
   isIndex: boolean;
   folderSlug: string[];
@@ -91,6 +105,11 @@ export const mainSections: Array<{
     key: 'courses',
     label: 'Courses',
     description: 'Structured study notes that point back to core concepts.',
+  },
+  {
+    key: 'dsa',
+    label: 'DSA',
+    description: 'Interview prep in Python: NeetCode 150, grouped by pattern.',
   },
   {
     key: 'projects',
@@ -213,6 +232,11 @@ function extractSearchText(filePath: string) {
     .trim();
 }
 
+function toDateString(value: unknown) {
+  if (value instanceof Date) return value.toISOString().slice(0, 10);
+  return typeof value === 'string' ? value.trim() : '';
+}
+
 function folderKey(slug: string[]) {
   return slug.join('/');
 }
@@ -249,6 +273,12 @@ function buildDocEntry(filePath: string, mod: DocModule): DocEntry {
     tags: mod.frontmatter.tags ?? [],
     related: mod.frontmatter.related ?? [],
     draft: mod.frontmatter.draft ?? false,
+    pattern: mod.frontmatter.pattern ?? '',
+    difficulty: mod.frontmatter.difficulty ?? '',
+    source: mod.frontmatter.source ?? '',
+    leetcode: mod.frontmatter.leetcode ?? '',
+    status: mod.frontmatter.status ?? '',
+    lastReviewed: toDateString(mod.frontmatter.last_reviewed),
     filePath,
     isIndex,
     folderSlug,

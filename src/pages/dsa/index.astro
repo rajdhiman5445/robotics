@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LauncherScreen from '../../components/LauncherScreen.astro';
+import { getDsaContinue } from '../../lib/dsa';
+
+const next = getDsaContinue();
+
+const items = [
+  next
+    ? { label: `Continue: ${next.title}`, href: next.href }
+    : { label: 'Continue: all caught up', href: '/dsa/progress/' },
+  { label: 'How to think', href: '/dsa/how-to-think/' },
+  { label: 'Patterns', href: '/dsa/overview/' },
+  { label: 'Progress', href: '/dsa/progress/' },
+];
+---
+
+<BaseLayout
+  title="DSA"
+  pathname="/"
+  pageMeta={{ href: '/dsa/', title: 'DSA', path: '', kind: 'navigator' }}
+>
+  <LauncherScreen title="DSA" backLabel="Home" backHref="/" initialActiveIndex={1} mode="top" items={items} />
+</BaseLayout>

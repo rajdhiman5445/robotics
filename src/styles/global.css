@@ -296,3 +296,84 @@ body[data-reading-focus-mode='true'] [data-reading-ui='settings-panel'] {
   top: auto !important;
   bottom: 3.5rem !important;
 }
+
+/* ---------- DSA section (scoped: only pages under /dsa/) ---------- */
+
+body[data-wiki-page-href^='/dsa/'] .doc-content details {
+  margin: 0.9rem 0;
+  border: 1px solid var(--line);
+  padding: 0 1rem;
+}
+
+body[data-wiki-page-href^='/dsa/'] .doc-content details[open] {
+  padding-bottom: 0.4rem;
+}
+
+body[data-wiki-page-href^='/dsa/'] .doc-content summary {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.7rem 0;
+  cursor: pointer;
+  list-style: none;
+  color: var(--muted);
+  font-weight: 500;
+  user-select: none;
+}
+
+body[data-wiki-page-href^='/dsa/'] .doc-content summary::-webkit-details-marker {
+  display: none;
+}
+
+body[data-wiki-page-href^='/dsa/'] .doc-content summary::before {
+  content: '>';
+  display: inline-block;
+  width: 1ch;
+  color: var(--text);
+  transition: transform 150ms ease;
+}
+
+body[data-wiki-page-href^='/dsa/'] .doc-content summary:hover,
+body[data-wiki-page-href^='/dsa/'] .doc-content details[open] > summary {
+  color: var(--text);
+}
+
+body[data-wiki-page-href^='/dsa/'] .doc-content details[open] > summary::before {
+  transform: rotate(90deg);
+}
+
+body[data-wiki-page-href^='/dsa/'] .doc-content details > :not(summary):first-of-type {
+  margin-top: 0.25rem;
+}
+
+/* Problem pages (not the pattern lessons): hide the right-hand contents list, keep Display settings. */
+body[data-wiki-page-href^='/dsa/patterns/']:not([data-wiki-page-href$='/overview/']) [data-reading-ui='toc'] {
+  display: none !important;
+}
+
+/* Readability on DSA pages: paragraph spacing, visible links, padded code, separated table cells. */
+body[data-wiki-page-href^='/dsa/'] .doc-content p + p,
+body[data-wiki-page-href^='/dsa/'] .doc-content p + table,
+body[data-wiki-page-href^='/dsa/'] .doc-content h2 + p,
+body[data-wiki-page-href^='/dsa/'] .doc-content h3 + p {
+  margin-top: 1rem;
+}
+
+body[data-wiki-page-href^='/dsa/'] .doc-content a {
+  text-decoration-line: underline;
+}
+
+body[data-wiki-page-href^='/dsa/'] .doc-content pre {
+  margin: 1.25rem 0;
+  padding: 0.9rem 1rem;
+  line-height: 1.6;
+}
+
+body[data-wiki-page-href^='/dsa/'] .doc-content th,
+body[data-wiki-page-href^='/dsa/'] .doc-content td {
+  padding-right: 1rem;
+}
+
+body[data-wiki-page-href^='/dsa/'] .doc-content details table {
+  margin: 1rem 0;
+}

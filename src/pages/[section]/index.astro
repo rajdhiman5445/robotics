@@ -4,7 +4,8 @@ import LauncherScreen from '../../components/LauncherScreen.astro';
 import { allSections, getNavigatorData, getSectionMeta } from '../../lib/wiki';
 
 export function getStaticPaths() {
-  return allSections.map((section) => ({
+  // /dsa/ has its own landing page in src/pages/dsa/index.astro
+  return allSections.filter((section) => section.key !== 'dsa').map((section) => ({
     params: { section: section.key },
   }));
 }
