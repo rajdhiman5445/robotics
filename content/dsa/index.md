@@ -18,7 +18,7 @@ Each pattern builds on earlier ones. Sliding Window assumes hashing, Graphs assu
 | # | Pattern | The idea in one line |
 |---|---|---|
 | 1 | [Arrays & Hashing](/dsa/patterns/arrays-hashing/overview/) | Trade memory for speed: a set or dict answers "have I seen this?" in O(1). |
-| 2 | Two Pointers | Two indices moving toward each other (or together) over sorted or symmetric data. |
+| 2 | [Two Pointers](/dsa/patterns/two-pointers/overview/) | Two indices moving toward each other (or together) over sorted or symmetric data. |
 | 3 | Sliding Window | Grow and shrink a contiguous window instead of recomputing every subarray. |
 | 4 | Stack | Last-in-first-out: matching pairs, "next greater", undoing the most recent thing. |
 | 5 | Binary Search | Halve the search space each step, on an array or on the answer itself. |
