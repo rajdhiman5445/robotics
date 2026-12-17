@@ -21,7 +21,7 @@ Each pattern builds on earlier ones. Sliding Window assumes hashing, Graphs assu
 | 2 | [Two Pointers](/dsa/patterns/two-pointers/overview/) | Two indices moving toward each other (or together) over sorted or symmetric data. |
 | 3 | [Sliding Window](/dsa/patterns/sliding-window/overview/) | Grow and shrink a contiguous window instead of recomputing every subarray. |
 | 4 | [Stack](/dsa/patterns/stack/overview/) | Last-in-first-out: matching pairs, "next greater", undoing the most recent thing. |
-| 5 | Binary Search | Halve the search space each step, on an array or on the answer itself. |
+| 5 | [Binary Search](/dsa/patterns/binary-search/overview/) | Halve the search space each step, on an array or on the answer itself. |
 | 6 | Linked List | Pointer rewiring: dummy heads, fast/slow pointers, in-place reversal. |
 | 7 | Trees | Recursion on left and right subtrees; DFS for paths, BFS for levels. |
 | 8 | Heap / Priority Queue | Always grab the smallest (or largest) next item in O(log n). |
