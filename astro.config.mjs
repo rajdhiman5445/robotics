@@ -65,6 +65,9 @@ export default defineConfig({
   },
   markdown: {
     syntaxHighlight: 'shiki',
+    shikiConfig: {
+      theme: 'vitesse-dark',
+    },
     remarkPlugins: [remarkGfm, remarkMath],
     rehypePlugins: [rehypeKatex],
   },
