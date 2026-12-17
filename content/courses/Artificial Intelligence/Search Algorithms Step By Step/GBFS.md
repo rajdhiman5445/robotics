@@ -33,7 +33,7 @@ $$
 \boxed{f(n)=\text{evaluation of how promising }n\text{ is}}
 $$
 
-Different best-first algorithms define \(f(n)\) differently.
+Different best-first algorithms define $f(n)$ differently.
 
 For example:
 
@@ -159,11 +159,11 @@ $$
 
 which means:
 
-> estimated cost from node \(n\) to the goal.
+> estimated cost from node $n$ to the goal.
 
 Let's use these heuristic values:
 
-| Node | \(h(n)\) |
+| Node | $h(n)$ |
 | ---- | -------: |
 | A    |        6 |
 | B    |        5 |
@@ -589,7 +589,7 @@ $$
 
 This is the exam-style table I'd recommend.
 
-| Step | Node removed | \(h(n)\) | Frontier after expansion | Explored    |
+| Step | Node removed | $h(n)$ | Frontier after expansion | Explored    |
 | ---: | ------------ | -------: | ------------------------ | ----------- |
 |    0 | A            |        6 | **[C:3, B:5]**           | {A}         |
 |    1 | C            |        3 | **[F:2, G:3, B:5]**      | {A,C}       |
@@ -635,7 +635,7 @@ This immediately tells the examiner:
 
 ---
 
-# 18. Do we need \(g(n)\) for Greedy?
+# 18. Do we need $g(n)$ for Greedy?
 
 This is a subtle exam question.
 
@@ -649,9 +649,9 @@ $$
 \boxed{h(n)}
 $$
 
-not \(g(n)\).
+not $g(n)$.
 
-But I **strongly recommend recording \(g(n)\) anyway** when solving graph problems.
+But I **strongly recommend recording $g(n)$ anyway** when solving graph problems.
 
 Why?
 
@@ -659,7 +659,7 @@ Because when you reach the goal, you'll want to calculate the actual solution co
 
 For our Greedy solution:
 
-| Node | \(g(n)\) | \(h(n)\) |
+| Node | $g(n)$ | $h(n)$ |
 | ---- | -------: | -------: |
 | A    |        0 |        6 |
 | C    |        5 |        3 |
@@ -678,7 +678,7 @@ This is an excellent exam comparison.
 
 At the first decision:
 
-| Node | \(g(n)\) | \(h(n)\) |
+| Node | $g(n)$ | $h(n)$ |
 | ---- | -------: | -------: |
 | B    |        2 |        5 |
 | C    |        5 |        3 |
@@ -729,15 +729,15 @@ Then different algorithms define "best" differently.
 
 | Algorithm         | Evaluation         |
 | ----------------- | ------------------ |
-| UCS               | \(f(n)=g(n)\)      |
-| Greedy Best-First | \(f(n)=h(n)\)      |
-| A*                | \(f(n)=g(n)+h(n)\) |
+| UCS               | $f(n)=g(n)$      |
+| Greedy Best-First | $f(n)=h(n)$      |
+| A*                | $f(n)=g(n)+h(n)$ |
 
 So when your professor says **"Best-First Search"**, check what evaluation function they have specified.
 
 If they specifically say:
 
-> "Use \(h(n)\)"
+> "Use $h(n)$"
 
 then that's **Greedy Best-First Search**.
 
@@ -840,7 +840,7 @@ $$
 
 Look at our first decision again:
 
-| Node | \(g(n)\) | \(h(n)\) | \(g+h\) |
+| Node | $g(n)$ | $h(n)$ | $g+h$ |
 | ---- | -------: | -------: | ------: |
 | B    |        2 |        5 |   **7** |
 | C    |        5 |        3 |   **8** |
@@ -977,4 +977,4 @@ $$
 
 And now comes the **big one: A***.
 
-We'll use the **same weighted graph and same heuristic values**, calculate \(g(n)\), \(h(n)\), and \(f(n)\) at every step, and then I'll show you **exactly why A* chooses the optimal path** and how to write the **A* optimality proof** in an exam.
+We'll use the **same weighted graph and same heuristic values**, calculate $g(n)$, $h(n)$, and $f(n)$ at every step, and then I'll show you **exactly why A* chooses the optimal path** and how to write the **A* optimality proof** in an exam.

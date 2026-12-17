@@ -945,4 +945,4 @@ and start asking:
 
 > **"Which frontier node has the cheapest path from the start?"**
 
-That's where **\(g(n)\)**, priority queues, path costs, updating frontier entries, and a very important distinction between **BFS and UCS** come in.
+That's where **$g(n)$**, priority queues, path costs, updating frontier entries, and a very important distinction between **BFS and UCS** come in.

@@ -59,7 +59,7 @@ Let's ignore the code for a moment and treat the output like a mathematical resu
 
 ---
 
-# 1. Our minimum is \(n=9\)
+# 1. Our minimum is $n=9$
 
 The search found:
 
@@ -81,7 +81,7 @@ $$
 \boxed{n=9}
 $$
 
-The assignment requires exactly this kind of minimality check: every size \(1,\ldots,n-1\) must be independently verified. 
+The assignment requires exactly this kind of minimality check: every size $1,\ldots,n-1$ must be independently verified. 
 
 ---
 
@@ -467,7 +467,7 @@ You can now map the code to the actual example:
 | `build_tree_for_root()` | Built the best tree after choosing a particular root |
 | `check_q2_dataset()`    | Verified all 3 Q2 conditions                         |
 | `search_q2()`           | Tried datasets of size 1, 2, 3, ...                  |
-| final output            | Reported the first valid dataset: \(n=9\)            |
+| final output            | Reported the first valid dataset: $n=9$            |
 
 So you **don't need to memorize 150 lines**.
 

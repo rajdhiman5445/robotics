@@ -657,8 +657,8 @@ $$
 
 where:
 
-* \(b\) = branching factor
-* \(d\) = depth of the solution
+* $b$ = branching factor
+* $d$ = depth of the solution
 
 That's **linear in search depth**, rather than exponential frontier storage.
 
@@ -701,7 +701,7 @@ This is a recurring AI-search trade-off.
 
 | Feature            | A*                              | RBFS                                                    |
 | ------------------ | ------------------------------- | ------------------------------------------------------- |
-| Evaluation         | \(f=g+h\)                       | \(f=g+h\)                                               |
+| Evaluation         | $f=g+h$                       | $f=g+h$                                               |
 | Search behavior    | Best-first                      | Recursive best-first                                    |
 | Main structure     | Priority queue                  | Recursion/DFS                                           |
 | Memory             | High                            | Low                                                     |
@@ -898,7 +898,7 @@ If the question says:
 
 A strong short answer would be:
 
-> **RBFS is a memory-bounded heuristic search algorithm that uses \(f(n)=g(n)+h(n)\) like A*, but performs a recursive best-first traversal using only linear memory. It follows the best successor and maintains an f-limit based on the best alternative. If the current path's f-value exceeds this limit, RBFS backtracks and tries the alternative. It saves memory compared with A* at the cost of potentially re-expanding nodes.**
+> **RBFS is a memory-bounded heuristic search algorithm that uses $f(n)=g(n)+h(n)$ like A*, but performs a recursive best-first traversal using only linear memory. It follows the best successor and maintains an f-limit based on the best alternative. If the current path's f-value exceeds this limit, RBFS backtracks and tries the alternative. It saves memory compared with A* at the cost of potentially re-expanding nodes.**
 
 That's a very good 5–6 mark answer.
 

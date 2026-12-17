@@ -900,12 +900,12 @@ This changes depending on the algorithm:
 | **DFS**               | Depth / stack order             |
 | **DLS**               | Depth + depth limit             |
 | **IDS**               | Repeated depth limits           |
-| **UCS**               | \(g(n)\)                        |
-| **Greedy Best-First** | \(h(n)\)                        |
-| **A\***                | \(f(n)=g(n)+h(n)\)              |
-| **IDA\***              | \(f(n)=g(n)+h(n)\) + threshold  |
-| **RBFS**              | \(f\)-values + recursive limits |
-| **SMA\***              | \(f\)-values + limited memory   |
+| **UCS**               | $g(n)$                        |
+| **Greedy Best-First** | $h(n)$                        |
+| **A\***                | $f(n)=g(n)+h(n)$              |
+| **IDA\***              | $f(n)=g(n)+h(n)$ + threshold  |
+| **RBFS**              | $f$-values + recursive limits |
+| **SMA\***              | $f$-values + limited memory   |
 
 That last column is basically the **heart of the entire topic**.
 

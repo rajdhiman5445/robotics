@@ -233,7 +233,7 @@ We record how we reached each node.
 
 ---
 
-### ④ \(g(n)\)
+### ④ $g(n)$
 
 This is the most important new thing.
 
@@ -864,7 +864,7 @@ $$
 
 This is the one you should practice writing in your exam:
 
-| Step | Removed  | \(g(n)\) | Frontier after expansion | Explored        |
+| Step | Removed  | $g(n)$ | Frontier after expansion | Explored        |
 | ---: | -------- | -------: | ------------------------ | --------------- |
 |    0 | A        |        0 | **[B:2, C:5]**           | {A}             |
 |    1 | B        |        2 | **[E:4, C:5, D:6]**      | {A,B}           |
@@ -887,7 +887,7 @@ $$
 
 ---
 
-# 19. The most important UCS concept: \(g(n)\)
+# 19. The most important UCS concept: $g(n)$
 
 Let's highlight the numbers.
 
@@ -1177,9 +1177,9 @@ $$
 g(n)
 $$
 
-Suppose UCS selects goal \(G\) with cost \(C\).
+Suppose UCS selects goal $G$ with cost $C$.
 
-Could there be another solution with cost less than \(C\)?
+Could there be another solution with cost less than $C$?
 
 Suppose yes.
 
@@ -1189,9 +1189,9 @@ $$
 g(n)<C
 $$
 
-But UCS always selects the smallest \(g\).
+But UCS always selects the smallest $g$.
 
-Therefore UCS would have selected that node **before** selecting the goal of cost \(C\).
+Therefore UCS would have selected that node **before** selecting the goal of cost $C$.
 
 Contradiction.
 
@@ -1249,7 +1249,7 @@ This is what guarantees the optimality argument.
 
 When solving a UCS problem, make a table with:
 
-| Step | Node popped | \(g(n)\) | Frontier | Explored |
+| Step | Node popped | $g(n)$ | Frontier | Explored |
 | ---- | ----------- | -------: | -------- | -------- |
 
 And every time you generate a child:
@@ -1266,7 +1266,7 @@ Then ask:
 2. Is it already in the frontier?
 3. If yes, is this new path cheaper?
 4. Put/update it accordingly.
-5. Reorder the priority queue by \(g\).
+5. Reorder the priority queue by $g$.
 
 ---
 
@@ -1280,7 +1280,7 @@ You can now see how our bookkeeping is evolving:
 | **DFS**   | Stack              | Most recently added    |
 | **DLS**   | Stack              | DFS + depth limit      |
 | **IDS**   | Repeated DLS       | Increasing depth limit |
-| **UCS**   | Priority queue     | Smallest \(g(n)\)      |
+| **UCS**   | Priority queue     | Smallest $g(n)$      |
 
 And we're about to move into the **informed-search family**:
 

@@ -87,8 +87,8 @@ Example: Let `R` mean “it rains” and `W` mean “the road is wet.” “If i
 
 #### Procedure
 
-1. Count the distinct proposition symbols, \(n\).
-2. Create \(2^n\) rows, one for every assignment of T/F to those symbols.
+1. Count the distinct proposition symbols, $n$.
+2. Create $2^n$ rows, one for every assignment of T/F to those symbols.
 3. Add columns for subformulas, starting with the innermost or simplest components.
 4. Evaluate each connective using its truth condition.
 5. Read the final column to answer the question.
@@ -105,13 +105,13 @@ For implication, `P → Q` is false only when P is true and Q is false. This is 
 
 ### 1.3 Checking entailment with a countermodel
 
-To test whether premises \(\{P_1,\ldots,P_k\}\) entail a query \(Q\):
+To test whether premises $\{P_1,\ldots,P_k\}$ entail a query $Q$:
 
 1. Look for an assignment where **every premise is true and Q is false**.
 2. If such an assignment exists, it is a countermodel, so entailment fails.
 3. If no assignment satisfies that condition, the premises entail Q.
 
-Equivalent satisfiability test: \(\{P_1,\ldots,P_k,\neg Q\}\) is unsatisfiable exactly when the premises entail Q.
+Equivalent satisfiability test: $\{P_1,\ldots,P_k,\neg Q\}$ is unsatisfiable exactly when the premises entail Q.
 
 Keep the distinction clear:
 - `KB ⊨ Q` is a semantic claim: Q is true in every model of KB.
@@ -409,7 +409,7 @@ For a rule of the form:
 
 `P1 ∧ P2 ∧ ... ∧ Pn → Q`
 
-and matching facts for every premise under one consistent substitution \(\theta\), infer `Qθ`.
+and matching facts for every premise under one consistent substitution $\theta$, infer `Qθ`.
 
 #### Procedure
 

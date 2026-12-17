@@ -13,9 +13,9 @@ $$
 
 where:
 
-* \(g(n)\) = **actual cost from Start to \(n\)**
-* \(h(n)\) = **estimated cost from \(n\) to Goal**
-* \(f(n)\) = **estimated total cost of a solution through \(n\)**
+* $g(n)$ = **actual cost from Start to $n$**
+* $h(n)$ = **estimated cost from $n$ to Goal**
+* $f(n)$ = **estimated total cost of a solution through $n$**
 
 So A* combines what we learned from **UCS** and **Greedy**.
 
@@ -82,7 +82,7 @@ $$
 
 We'll use:
 
-| Node | \(h(n)\) |
+| Node | $h(n)$ |
 | ---- | -------: |
 | A    |        6 |
 | B    |        5 |
@@ -111,9 +111,9 @@ This is worth memorizing.
 
 | Algorithm  | Evaluation    |
 | ---------- | ------------- |
-| **UCS**    | \(g(n)\)      |
-| **Greedy** | \(h(n)\)      |
-| **A\***     | \(g(n)+h(n)\) |
+| **UCS**    | $g(n)$      |
+| **Greedy** | $h(n)$      |
+| **A\***     | $g(n)+h(n)$ |
 
 So:
 
@@ -232,7 +232,7 @@ $$
 \boxed{[B:7,\ C:8]}
 $$
 
-because A* orders by \(f\).
+because A* orders by $f$.
 
 Explored:
 
@@ -248,7 +248,7 @@ This is the first place where A* differs from Greedy.
 
 Recall:
 
-| Node | \(g\) | \(h\) | \(f=g+h\) |
+| Node | $g$ | $h$ | $f=g+h$ |
 | ---- | ----: | ----: | --------: |
 | B    |     2 |     5 |     **7** |
 | C    |     5 |     3 |     **8** |
@@ -520,7 +520,7 @@ $$
 
 # 11. Step 4 — M
 
-The smallest \(f\) is:
+The smallest $f$ is:
 
 $$
 \boxed{M:7}
@@ -579,7 +579,7 @@ $$
 
 This is the table I want you to be able to reproduce in an exam.
 
-| Step | Node removed | \(g(n)\) | \(h(n)\) | \(f(n)\) | Frontier after expansion |
+| Step | Node removed | $g(n)$ | $h(n)$ | $f(n)$ | Frontier after expansion |
 | ---: | ------------ | -------: | -------: | -------: | ------------------------ |
 |    0 | A            |        0 |        6 |    **6** | [B:7, C:8]               |
 |    1 | B            |        2 |        5 |    **7** | [E:6, C:8, D:10]         |
@@ -671,15 +671,15 @@ So:
 
 | Algorithm | Formula       | Solution cost |
 | --------- | ------------- | ------------: |
-| UCS       | \(g(n)\)      |         **7** |
-| Greedy    | \(h(n)\)      |        **10** |
-| A*        | \(g(n)+h(n)\) |         **7** |
+| UCS       | $g(n)$      |         **7** |
+| Greedy    | $h(n)$      |        **10** |
+| A*        | $g(n)+h(n)$ |         **7** |
 
 ---
 
 # 15. The intuition behind A*
 
-Think of \(f(n)\) as a prediction.
+Think of $f(n)$ as a prediction.
 
 Suppose we're considering node B.
 
@@ -741,7 +741,7 @@ Now we need two important terms.
 
 ## Admissible heuristic
 
-A heuristic \(h(n)\) is **admissible** if it never overestimates the true cheapest remaining cost.
+A heuristic $h(n)$ is **admissible** if it never overestimates the true cheapest remaining cost.
 
 Let:
 
@@ -749,7 +749,7 @@ $$
 h^*(n)
 $$
 
-be the actual cheapest cost from \(n\) to the goal.
+be the actual cheapest cost from $n$ to the goal.
 
 Then admissibility means:
 
@@ -757,7 +757,7 @@ $$
 \boxed{h(n)\leq h^*(n)}
 $$
 
-for every node \(n\).
+for every node $n$.
 
 In plain English:
 
@@ -907,11 +907,11 @@ $$
 \boxed{h(n)\leq c(n,n')+h(n')}
 $$
 
-where \(n'\) is a successor of \(n\).
+where $n'$ is a successor of $n$.
 
 Think of it as a triangle inequality.
 
-The estimated cost from \(n\) shouldn't be greater than:
+The estimated cost from $n$ shouldn't be greater than:
 
 > cost to get to the next node + estimated cost from that next node.
 
@@ -967,7 +967,7 @@ $$
 h'(n)
 $$
 
-| Node | \(h'(n)\) |
+| Node | $h'(n)$ |
 | ---- | --------: |
 | A    |         3 |
 | B    |         3 |
@@ -1062,7 +1062,7 @@ $$
 \boxed{f(n)\leq f(n')}
 $$
 
-Thus \(f\) is non-decreasing along a path.
+Thus $f$ is non-decreasing along a path.
 
 This is the key mathematical property behind the standard graph-search A* optimality result.
 
@@ -1075,10 +1075,10 @@ This is the proof I'd recommend learning.
 Assume:
 
 1. All step costs are non-negative.
-2. \(h(n)\) is admissible.
+2. $h(n)$ is admissible.
 3. For graph-search A*, use a consistent heuristic (or handle node reopening appropriately).
 
-Suppose A* selects goal \(G\) from the frontier with:
+Suppose A* selects goal $G$ from the frontier with:
 
 $$
 g(G)=C
@@ -1092,9 +1092,9 @@ $$
 
 Consider the optimal path to that cheaper goal.
 
-Because A* has not yet selected that goal, there must be some node \(n\) on that optimal path still in the frontier.
+Because A* has not yet selected that goal, there must be some node $n$ on that optimal path still in the frontier.
 
-Since \(h\) is admissible:
+Since $h$ is admissible:
 
 $$
 h(n)\leq h^*(n)
@@ -1110,7 +1110,7 @@ $$
 \leq g(n)+h^*(n)
 $$
 
-But \(g(n)+h^*(n)\) is the cost of the optimal solution through \(n\), so:
+But $g(n)+h^*(n)$ is the cost of the optimal solution through $n$, so:
 
 $$
 f(n)\leq C^*
@@ -1134,9 +1134,9 @@ $$
 f(G)=g(G)=C
 $$
 
-A* always selects the frontier node with the smallest \(f\).
+A* always selects the frontier node with the smallest $f$.
 
-Therefore it should have selected \(n\), not \(G\).
+Therefore it should have selected $n$, not $G$.
 
 Contradiction.
 
@@ -1158,7 +1158,7 @@ $$
 
 If your professor asks you to **explain** rather than formally prove it:
 
-> A* never ignores a potentially cheaper solution. If a cheaper solution existed, there would be some frontier node on that solution whose \(f=g+h\) value is no greater than the cost of that solution. Since A* always chooses the smallest \(f\), it would expand that node before selecting a more expensive goal. Therefore, when A* selects a goal, that goal must be optimal.
+> A* never ignores a potentially cheaper solution. If a cheaper solution existed, there would be some frontier node on that solution whose $f=g+h$ value is no greater than the cost of that solution. Since A* always chooses the smallest $f$, it would expand that node before selecting a more expensive goal. Therefore, when A* selects a goal, that goal must be optimal.
 
 That's a very good exam explanation.
 
@@ -1182,9 +1182,9 @@ minimum possible remaining cost
 lower bound on solution cost
 ```
 
-Because \(h\) is admissible, A* never thinks an optimal solution is **more expensive than it really is**.
+Because $h$ is admissible, A* never thinks an optimal solution is **more expensive than it really is**.
 
-So an actually cheaper solution cannot hide forever behind a node with an \(f\)-value larger than the currently selected goal.
+So an actually cheaper solution cannot hide forever behind a node with an $f$-value larger than the currently selected goal.
 
 ---
 
@@ -1216,7 +1216,7 @@ $$
 \boxed{\text{Consistency} \Rightarrow \text{Admissibility}}
 $$
 
-under the standard condition \(h(\text{goal})=0\).
+under the standard condition $h(\text{goal})=0$.
 
 But an admissible heuristic does **not necessarily have to be consistent**.
 
@@ -1230,7 +1230,7 @@ Remember our original heuristic values:
 
 At A:
 
-| Node | \(g\) | \(h\) | \(f\) |
+| Node | $g$ | $h$ | $f$ |
 | ---- | ----: | ----: | ----: |
 | B    |     2 |     5 | **7** |
 | C    |     5 |     3 | **8** |
@@ -1303,7 +1303,7 @@ That's a very common theoretical question.
 
 # 27. A* vs Greedy
 
-If we completely ignore \(g(n)\), then:
+If we completely ignore $g(n)$, then:
 
 $$
 f(n)=h(n)
@@ -1330,7 +1330,7 @@ This is one of the most useful little diagrams to memorize.
 
 When you see an A* question, immediately create this table:
 
-| Node | \(g(n)\) | \(h(n)\) | \(f(n)=g+h\) | Parent |
+| Node | $g(n)$ | $h(n)$ | $f(n)=g+h$ | Parent |
 | ---- | -------: | -------: | -----------: | ------ |
 
 Then your frontier should look like:
@@ -1391,7 +1391,7 @@ Stop when the goal is selected according to the algorithm's goal-test convention
 
 ---
 
-# 29. One more thing: don't confuse \(h(n)\) and \(h^*(n)\)
+# 29. One more thing: don't confuse $h(n)$ and $h^*(n)$
 
 This notation is worth learning.
 
@@ -1539,4 +1539,4 @@ h(n)
 \boxed{g(n)+h(n)}
 $$
 
-**Next up is IDA*.** That's a really nice one because you'll see A*'s \(f=g+h\) come back, but instead of keeping a huge priority queue, we use a **threshold** and repeatedly perform depth-first searches. The tricky part is understanding exactly **when the threshold changes and what value it changes to**.
+**Next up is IDA*.** That's a really nice one because you'll see A*'s $f=g+h$ come back, but instead of keeping a huge priority queue, we use a **threshold** and repeatedly perform depth-first searches. The tricky part is understanding exactly **when the threshold changes and what value it changes to**.

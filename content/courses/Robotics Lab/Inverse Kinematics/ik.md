@@ -10,9 +10,9 @@ The lab gives you the equations to use, so let's go through it step by step.
 
 Your robot has three links:
 
-* \(a_1 = 1\) m
-* \(a_2 = 1\) m
-* \(a_3 = 0.5\) m
+* $a_1 = 1$ m
+* $a_2 = 1$ m
+* $a_3 = 0.5$ m
 
 And the desired end-effector pose is:
 
@@ -22,9 +22,9 @@ $$
 
 where:
 
-* \(p_x\) = desired x-position
-* \(p_y\) = desired y-position
-* \(\phi\) = desired orientation of the end effector
+* $p_x$ = desired x-position
+* $p_y$ = desired y-position
+* $\phi$ = desired orientation of the end effector
 
 You need to calculate:
 
@@ -38,11 +38,11 @@ These are the three joint angles.
 
 ## 2. The important idea: find the wrist point first
 
-The third link has length \(a_3=0.5\).
+The third link has length $a_3=0.5$.
 
 So before solving for the first two joints, we calculate where the **start of link 3** must be.
 
-The lab calls this point \(w=(w_x,w_y)\).
+The lab calls this point $w=(w_x,w_y)$.
 
 It gives:
 
@@ -58,9 +58,9 @@ $$
 
 ### Why?
 
-Imagine the end effector is at \((p_x,p_y)\).
+Imagine the end effector is at $(p_x,p_y)$.
 
-Since link 3 points in direction \(\phi\), we can move backward by \(a_3\) to find the wrist.
+Since link 3 points in direction $\phi$, we can move backward by $a_3$ to find the wrist.
 
 So:
 
@@ -80,7 +80,7 @@ Once we know the wrist position, we temporarily forget about link 3 and solve a 
 
 ---
 
-## 3. Calculate \(D\)
+## 3. Calculate $D$
 
 The lab gives:
 
@@ -112,11 +112,11 @@ $$
 -1\leq D\leq1
 $$
 
-If \(D\) is outside that range, the desired point is outside the robot's workspace.
+If $D$ is outside that range, the desired point is outside the robot's workspace.
 
 ---
 
-## 4. Find \(\theta_2\) — where the two solutions come from
+## 4. Find $\theta_2$ — where the two solutions come from
 
 The lab gives:
 
@@ -158,9 +158,9 @@ These correspond to the two possible configurations, commonly visualized as the 
 
 ---
 
-## 5. Find \(\theta_1\)
+## 5. Find $\theta_1$
 
-Once you have \(\theta_2\), the lab gives:
+Once you have $\theta_2$, the lab gives:
 
 $$
 \theta_1=
@@ -175,7 +175,7 @@ $$
 
 
 
-So you calculate this separately for each \(\theta_2\).
+So you calculate this separately for each $\theta_2$.
 
 In Python, that becomes:
 
@@ -188,7 +188,7 @@ theta1 = np.arctan2(wy, wx) - np.arctan2(
 
 ---
 
-## 6. Finally, calculate \(\theta_3\)
+## 6. Finally, calculate $\theta_3$
 
 The lab gives:
 
@@ -217,7 +217,7 @@ $$
 
 ## 7. Part 2: Draw the robot
 
-The second part of your lab says that, for given \(p_x,p_y,\phi\), you need to **sketch both configurations in the same window**.
+The second part of your lab says that, for given $p_x,p_y,\phi$, you need to **sketch both configurations in the same window**.
 
 To draw the robot, we need the coordinates of each joint.
 
@@ -257,7 +257,7 @@ $$
 y_3=y_2+a_3\sin(\theta_1+\theta_2+\theta_3)
 $$
 
-The last angle sum equals \(\phi\), so \((x_3,y_3)\) should equal your desired \((p_x,p_y)\).
+The last angle sum equals $\phi$, so $(x_3,y_3)$ should equal your desired $(p_x,p_y)$.
 
 ---
 
@@ -384,13 +384,13 @@ $$
 \boxed{(w_x,w_y)}
 $$
 
-→ \(D\)
+→ $D$
 
-→ **two \(\theta_2\)'s**
+→ **two $\theta_2$'s**
 
-→ two \(\theta_1\)'s
+→ two $\theta_1$'s
 
-→ two \(\theta_3\)'s
+→ two $\theta_3$'s
 
 → **plot both configurations**.
 
@@ -431,9 +431,9 @@ Imagine this robot:
 
 There are **3 motors/joints**:
 
-* Joint 1 → \(\theta_1\)
-* Joint 2 → \(\theta_2\)
-* Joint 3 → \(\theta_3\)
+* Joint 1 → $\theta_1$
+* Joint 2 → $\theta_2$
+* Joint 3 → $\theta_3$
 
 The robot moves in a 2D plane.
 
@@ -556,7 +556,7 @@ Suppose you say:
 
 > "I want the hand at (1.5, 1.0), pointing at 30°."
 
-You can't immediately solve \(\theta_1,\theta_2\).
+You can't immediately solve $\theta_1,\theta_2$.
 
 Instead, you ask:
 
@@ -827,12 +827,12 @@ It's useful to understand what each equation is **doing** rather than just copyi
 
 | Equation                              | What it's doing                                    |
 | ------------------------------------- | -------------------------------------------------- |
-| \(w_x=p_x-a_3\cos\phi\)               | Find wrist x-position                              |
-| \(w_y=p_y-a_3\sin\phi\)               | Find wrist y-position                              |
-| \(D=...\)                             | Determine geometry of links 1 & 2                  |
-| \(\theta_2=\operatorname{atan2}\!\left(\pm\sqrt{1-D^2}, D\right)\) | Find the two possible elbow angles |
-| \(\theta_1=...\)                      | Find the base joint angle                          |
-| \(\theta_3=\phi-\theta_1-\theta_2\)   | Make the end effector have the desired orientation |
+| $w_x=p_x-a_3\cos\phi$               | Find wrist x-position                              |
+| $w_y=p_y-a_3\sin\phi$               | Find wrist y-position                              |
+| $D=...$                             | Determine geometry of links 1 & 2                  |
+| $\theta_2=\operatorname{atan2}\!\left(\pm\sqrt{1-D^2}, D\right)$ | Find the two possible elbow angles |
+| $\theta_1=...$                      | Find the base joint angle                          |
+| $\theta_3=\phi-\theta_1-\theta_2$   | Make the end effector have the desired orientation |
 
 These are the exact geometric steps provided in your lab.
 
@@ -874,27 +874,27 @@ wx = ...
 wy = ...
 ```
 
-**5. Calculate \(D\)**
+**5. Calculate $D$**
 
 ```python
 D = ...
 ```
 
-**6. Calculate TWO \(\theta_2\) values**
+**6. Calculate TWO $\theta_2$ values**
 
 ```python
 theta2_1 = ...
 theta2_2 = ...
 ```
 
-**7. Calculate corresponding \(\theta_1\)**
+**7. Calculate corresponding $\theta_1$**
 
 ```python
 theta1_1 = ...
 theta1_2 = ...
 ```
 
-**8. Calculate corresponding \(\theta_3\)**
+**8. Calculate corresponding $\theta_3$**
 
 ```python
 theta3_1 = ...
@@ -916,7 +916,7 @@ That's it.
 
 ## The one-sentence understanding you should take into your lab
 
-> **Inverse kinematics means starting with the desired position and orientation of the robot's end effector \((p_x,p_y,\phi)\), and working backward to determine the joint angles \((\theta_1,\theta_2,\theta_3)\).**
+> **Inverse kinematics means starting with the desired position and orientation of the robot's end effector $(p_x,p_y,\phi)$, and working backward to determine the joint angles $(\theta_1,\theta_2,\theta_3)$.**
 
 ## Understanding how to code it
 
@@ -925,12 +925,12 @@ That's it.
 We'll do this in small steps:
 
 1. **Set up Python and the link lengths**
-2. Understand and code the **input**: \(p_x,p_y,\phi\)
-3. Calculate the **wrist position** \((w_x,w_y)\)
-4. Calculate \(D\)
-5. Calculate the **two possible \(\theta_2\)**
-6. Calculate the corresponding \(\theta_1\)
-7. Calculate \(\theta_3\)
+2. Understand and code the **input**: $p_x,p_y,\phi$
+3. Calculate the **wrist position** $(w_x,w_y)$
+4. Calculate $D$
+5. Calculate the **two possible $\theta_2$**
+6. Calculate the corresponding $\theta_1$
+7. Calculate $\theta_3$
 8. Put everything into a clean function
 9. Calculate the coordinates of the robot joints
 10. Plot the two configurations
@@ -1048,7 +1048,7 @@ a2 → second link
 a3 → third link
 ```
 
-The angles \(\theta_1,\theta_2,\theta_3\) tell those links **how much to rotate**.
+The angles $\theta_1,\theta_2,\theta_3$ tell those links **how much to rotate**.
 
 ---
 
@@ -1180,7 +1180,7 @@ You can also use:
 phi = np.pi / 4
 ```
 
-because \(45^\circ=\pi/4\).
+because $45^\circ=\pi/4$.
 
 ---
 
@@ -1323,7 +1323,7 @@ WHAT ROBOT NEEDS TO DO
 
 We **don't immediately calculate θ1**.
 
-First, we need to find the **wrist position** \((w_x,w_y)\). Your lab gives exactly these equations:
+First, we need to find the **wrist position** $(w_x,w_y)$. Your lab gives exactly these equations:
 
 $$
 w_x=p_x-a_3\cos\phi
@@ -1378,7 +1378,7 @@ So we can work **backwards** from the end effector to find where the wrist must 
 
 ### Think of link 3 as an arrow
 
-Because the third link points at \(45^\circ\):
+Because the third link points at $45^\circ$:
 
 ```text
              End ●
@@ -1427,11 +1427,11 @@ Look at the pieces:
 
 | Math     | Python     |
 | -------- | ---------- |
-| \(w_x\)  | `wx`       |
-| \(p_x\)  | `px`       |
-| \(a_3\)  | `a3`       |
-| \(\cos\) | `np.cos()` |
-| \(\phi\) | `phi`      |
+| $w_x$  | `wx`       |
+| $p_x$  | `px`       |
+| $a_3$  | `a3`       |
+| $\cos$ | `np.cos()` |
+| $\phi$ | `phi`      |
 
 So:
 
@@ -1558,7 +1558,7 @@ Now we have reduced the problem to:
 
 > **"How do I use the first two links, each 1 m long, to reach the wrist?"**
 
-And **that** is where the \(D\) equation and the two configurations come in.
+And **that** is where the $D$ equation and the two configurations come in.
 
 ### Your task right now
 
@@ -1569,11 +1569,11 @@ Wrist x = 1.1464
 Wrist y = 0.1464
 ```
 
-Nice. Now we're at **Step 4: calculating \(D\)**.
+Nice. Now we're at **Step 4: calculating $D$**.
 
 This is the part that often looks scary because the equation is ugly. But the **idea behind it is actually simple**.
 
-## Step 4 — What is \(D\)?
+## Step 4 — What is $D$?
 
 At this point, we've already found the wrist:
 
@@ -1607,13 +1607,13 @@ We know:
 
 * first link = 1 m
 * second link = 1 m
-* target wrist position = \((w_x,w_y)\)
+* target wrist position = $(w_x,w_y)$
 
 We need to figure out the angles of those two links.
 
 ---
 
-#### Where does \(D\) come from?
+#### Where does $D$ come from?
 
 Imagine drawing a straight line from the base to the wrist:
 
@@ -1665,7 +1665,7 @@ $$
 r=\sqrt{w_x^2+w_y^2}
 $$
 
-The \(D\) equation is basically a way of using this triangle geometry to determine the angle between the two links.
+The $D$ equation is basically a way of using this triangle geometry to determine the angle between the two links.
 
 Your lab gives:
 
@@ -1783,7 +1783,7 @@ The exact last digits may differ slightly.
 
 ---
 
-#### Important: validate \(D\)
+#### Important: validate $D$
 
 The next equation in your lab is:
 
@@ -1885,9 +1885,9 @@ $$
 
 The **±** is what gives us the **two robot configurations**.
 
-So next we'll slow down and understand **exactly why there are two \(\theta_2\) values and what `atan2` is doing**, then we'll write just those few lines of Python.
+So next we'll slow down and understand **exactly why there are two $\theta_2$ values and what `atan2` is doing**, then we'll write just those few lines of Python.
 
-Awesome. Now let's tackle **Step 5: finding \(\theta_2\)**.
+Awesome. Now let's tackle **Step 5: finding $\theta_2$**.
 
 This is the first place where the idea of **two solutions** becomes real.
 
@@ -1979,7 +1979,7 @@ Now put those into `atan2`.
 
 ---
 
-#### What is \(\operatorname{atan2}\)?
+#### What is $\operatorname{atan2}$?
 
 Don't worry too much about the mathematics here.
 
@@ -1999,7 +1999,7 @@ $$
 90^\circ
 $$
 
-because the point \((0,1)\) is straight up.
+because the point $(0,1)$ is straight up.
 
 And:
 
@@ -2095,7 +2095,7 @@ theta2 solution 1 = 109°
 theta2 solution 2 = -109°
 ```
 
-The exact value depends on the precise \(D\) calculated.
+The exact value depends on the precise $D$ calculated.
 
 ---
 
@@ -2127,7 +2127,7 @@ $$
 
 But we're **not done**.
 
-We need to find the corresponding \(\theta_1\) for each configuration.
+We need to find the corresponding $\theta_1$ for each configuration.
 
 The lab gives us:
 
@@ -2140,11 +2140,11 @@ $$
 
 
 
-And this is actually easier to understand than the \(\theta_2\) equation.
+And this is actually easier to understand than the $\theta_2$ equation.
 
 **Next we'll break that equation into two simple angles and code it one piece at a time.**
 
-Great. Let's do **Step 6: finding \(\theta_1\)**.
+Great. Let's do **Step 6: finding $\theta_1$**.
 
 This one looks complicated:
 
@@ -2242,7 +2242,7 @@ This is exactly the lab's equation, just broken into manageable pieces.
 
 ---
 
-#### 3. Remember: we have two \(\theta_2\) values
+#### 3. Remember: we have two $\theta_2$ values
 
 This is important.
 
@@ -2408,7 +2408,7 @@ We're **very close now**.
 
 ---
 
-#### One more angle: \(\theta_3\)
+#### One more angle: $\theta_3$
 
 We haven't calculated the third joint yet.
 
@@ -2514,7 +2514,7 @@ Then:
     D = (wx**2 + wy**2 - a1**2 - a2**2) / (2 * a1 * a2)
 ```
 
-Then our two \(\theta_2\)'s:
+Then our two $\theta_2$'s:
 
 ```python
     theta2_1 = np.arctan2(
@@ -2528,7 +2528,7 @@ Then our two \(\theta_2\)'s:
     )
 ```
 
-Then \(\theta_1\):
+Then $\theta_1$:
 
 ```python
     alpha = np.arctan2(wy, wx)
@@ -2548,7 +2548,7 @@ Then \(\theta_1\):
     theta1_2 = alpha - beta2
 ```
 
-And finally \(\theta_3\):
+And finally $\theta_3$:
 
 ```python
     theta3_1 = phi - (theta1_1 + theta2_1)
@@ -2826,7 +2826,7 @@ y1 = a1 * np.sin(theta1)
 
 ### Why cosine for x and sine for y?
 
-Think about a vector of length \(a_1\):
+Think about a vector of length $a_1$:
 
 ```text
             ●
@@ -2857,7 +2857,7 @@ $$
 
 Here's where you need to understand an important robotics idea.
 
-The angle of Link 2 **isn't just \(\theta_2\)**.
+The angle of Link 2 **isn't just $\theta_2$**.
 
 It's:
 
@@ -2867,7 +2867,7 @@ $$
 
 Why?
 
-Because \(\theta_2\) is the angle **relative to Link 1**.
+Because $\theta_2$ is the angle **relative to Link 1**.
 
 So if:
 
@@ -3297,7 +3297,7 @@ $$
 \theta_3=92.42^\circ
 $$
 
-The big difference is the sign of \(\theta_2\):
+The big difference is the sign of $\theta_2$:
 
 ```text
 Configuration 1 → +109.4°
@@ -3333,19 +3333,19 @@ wy = 0.1464
 
 ↓
 
-Calculates \(D\)
+Calculates $D$
 
 ↓
 
-Finds **two** \(\theta_2\)'s
+Finds **two** $\theta_2$'s
 
 ↓
 
-Finds corresponding \(\theta_1\)'s
+Finds corresponding $\theta_1$'s
 
 ↓
 
-Finds corresponding \(\theta_3\)'s
+Finds corresponding $\theta_3$'s
 
 ↓
 

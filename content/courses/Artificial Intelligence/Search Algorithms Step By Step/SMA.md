@@ -51,7 +51,7 @@ $$
 \boxed{B}
 $$
 
-because it has the smallest \(f\).
+because it has the smallest $f$.
 
 But A* keeps all those alternatives in memory.
 
@@ -81,7 +81,7 @@ If memory becomes full:
 
 SMA* does **not** randomly delete a node.
 
-It removes the **least promising leaf** according to its \(f\)-value.
+It removes the **least promising leaf** according to its $f$-value.
 
 Then it stores information about that forgotten subtree in the parent.
 
@@ -658,7 +658,7 @@ This is probably the most important comparison for you right now.
 |                            | RBFS               | SMA*                                |
 | -------------------------- | ------------------ | ----------------------------------- |
 | Based on                   | A*                 | A*                                  |
-| Uses                       | \(g+h\)            | \(g+h\)                             |
+| Uses                       | $g+h$            | $g+h$                             |
 | Memory                     | Linear in depth    | **Fixed memory bound**              |
 | Main technique             | Recursive f-limits | Delete worst leaf                   |
 | When memory problem occurs | Backtrack          | Forget worst leaf                   |
@@ -797,7 +797,7 @@ $$
 
 means the heuristic doesn't overestimate.
 
-SMA* always prefers the most promising available \(f\)-value and retains backed-up information about forgotten alternatives.
+SMA* always prefers the most promising available $f$-value and retains backed-up information about forgotten alternatives.
 
 Thus it can eventually reconsider a forgotten branch if it becomes necessary.
 
@@ -827,10 +827,10 @@ not:
 * the deepest node
 * the oldest node
 * a random node
-* the node with largest \(g\)
-* the node with largest \(h\)
+* the node with largest $g$
+* the node with largest $h$
 
-It is based on **worst \(f\)-value**, subject to SMA*'s leaf/ancestor bookkeeping.
+It is based on **worst $f$-value**, subject to SMA*'s leaf/ancestor bookkeeping.
 
 ---
 
@@ -902,11 +902,11 @@ If you're doing last-minute revision, memorize these:
 
 **IDA\***
 
-> DFS with iterative \(f=g+h\) thresholds.
+> DFS with iterative $f=g+h$ thresholds.
 
 **RBFS**
 
-> Recursive best-first search that follows the best path while using the best alternative as an \(f\)-limit.
+> Recursive best-first search that follows the best path while using the best alternative as an $f$-limit.
 
 **SMA\***
 

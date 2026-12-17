@@ -225,7 +225,7 @@ Maybe there's a 6-observation example.
 
 Maybe there's a 5-observation example.
 
-So we have to establish the **minimum possible \(n\)**. The assignment explicitly requires a minimality certificate checking every smaller size. 
+So we have to establish the **minimum possible $n$**. The assignment explicitly requires a minimality certificate checking every smaller size. 
 
 Conceptually:
 

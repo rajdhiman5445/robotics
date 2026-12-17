@@ -1,11 +1,11 @@
 ---
 title: Path Planning and Collision Avoidance
+description: Configuration space, potential-field planners, random escapes from local minima, and probabilistic roadmaps.
+order: 1
 tags:
   - robotics
   - motion-planning
 ---
-
-# Path Planning and Collision Avoidance
 
 ## 1. Motivation and learning objectives
 
@@ -26,20 +26,20 @@ The focus is geometric planning. A planned path is a sequence or continuous curv
 
 ### 2.1 Configuration and configuration space
 
-A **configuration** specifies the position and orientation of every point of the robot. For a robot with joint variables collected in a vector \(q\), the joint vector is a convenient representation of its configuration. The set of all possible configurations is the **configuration space**, denoted \(Q\).
+A **configuration** specifies the position and orientation of every point of the robot. For a robot with joint variables collected in a vector $q$, the joint vector is a convenient representation of its configuration. The set of all possible configurations is the **configuration space**, denoted $Q$.
 
 Examples:
 
-- A one-link planar revolute arm has \(Q=S^1\): its configuration is one angle, \(\theta_1\).
-- A two-link planar revolute arm has \(Q=S^1\times S^1=T^2\), parameterized by \((\theta_1,\theta_2)\).
-- A three-axis Cartesian arm has \(Q=\mathbb{R}^3\), parameterized by \((x,y,z)\).
-- A rigid body moving and rotating in a plane can be represented by \(q=(x,y,\theta)\), with \(Q=\mathbb{R}^2\times SO(2)\).
+- A one-link planar revolute arm has $Q=S^1$: its configuration is one angle, $\theta_1$.
+- A two-link planar revolute arm has $Q=S^1\times S^1=T^2$, parameterized by $(\theta_1,\theta_2)$.
+- A three-axis Cartesian arm has $Q=\mathbb{R}^3$, parameterized by $(x,y,z)$.
+- A rigid body moving and rotating in a plane can be represented by $q=(x,y,\theta)$, with $Q=\mathbb{R}^2\times SO(2)$.
 
 The configuration space is not necessarily ordinary Euclidean space. Revolute angles wrap around, and different joint types impose different geometry and constraints.
 
 ### 2.2 Configuration-space obstacles
 
-Let \(A\) denote the robot, \(A(q)\) the region of workspace occupied by the robot at configuration \(q\), \(O_i\) the workspace obstacles, and \(O=\bigcup_i O_i\) their union. A configuration is in collision when the robot and an obstacle intersect:
+Let $A$ denote the robot, $A(q)$ the region of workspace occupied by the robot at configuration $q$, $O_i$ the workspace obstacles, and $O=\bigcup_i O_i$ their union. A configuration is in collision when the robot and an obstacle intersect:
 
 $$
 A(q)\cap O\ne\varnothing.
@@ -57,9 +57,9 @@ $$
 Q_{\mathrm{free}}=Q\setminus Q_O.
 $$
 
-This transformation is conceptually powerful: instead of moving an extended robot around obstacles, imagine the robot as a point moving through \(Q\), while obstacles become forbidden regions in that space. The forbidden regions account for the robot's size and shape, not just the obstacle locations.
+This transformation is conceptually powerful: instead of moving an extended robot around obstacles, imagine the robot as a point moving through $Q$, while obstacles become forbidden regions in that space. The forbidden regions account for the robot's size and shape, not just the obstacle locations.
 
-A collision-free path from \(q_{\mathrm{init}}\) to \(q_{\mathrm{final}}\) is a continuous map
+A collision-free path from $q_{\mathrm{init}}$ to $q_{\mathrm{final}}$ is a continuous map
 
 $$
 \tau:[0,1]\rightarrow Q_{\mathrm{free}},
@@ -68,17 +68,17 @@ $$
 \tau(1)=q_{\mathrm{final}}.
 $$
 
-In practice, a planner often returns discrete set points \(q_0,q_1,\ldots,q_k\). A later trajectory-generation stage can interpolate and smooth these points.
+In practice, a planner often returns discrete set points $q_0,q_1,\ldots,q_k$. A later trajectory-generation stage can interpolate and smooth these points.
 
 ### 2.3 Constructing configuration-space obstacles
 
 For a translating rigid polygonal robot and a polygonal obstacle, the configuration-space obstacle can be constructed geometrically from the robot and obstacle shapes. Intuitively, translate the robot through all placements that could produce contact; the corresponding robot-origin positions form the boundary of the forbidden region. For convex polygons, the construction can be based on vertex-edge contact relationships. With multiple obstacles, take the union of the individual configuration-space obstacle regions. A nonconvex obstacle can be decomposed into convex pieces, transformed separately, and then recombined.
 
-For articulated robots, the mapping is more difficult. For example, a two-link planar arm's obstacle region lives in the \((\theta_1,\theta_2)\) space. A grid approximation can test each cell for collision and shade the colliding cells, but this is only an approximation.
+For articulated robots, the mapping is more difficult. For example, a two-link planar arm's obstacle region lives in the $(\theta_1,\theta_2)$ space. A grid approximation can test each cell for collision and shade the colliding cells, but this is only an approximation.
 
-The difficulty grows rapidly with the number of degrees of freedom. If each dimension is discretized into \(k\) intervals, an \(n\)-dimensional grid has on the order of \(k^n\) cells. This dimensional growth is a key reason to use search-based and randomized methods rather than explicitly constructing all of \(Q_{\mathrm{free}}\).
+The difficulty grows rapidly with the number of degrees of freedom. If each dimension is discretized into $k$ intervals, an $n$-dimensional grid has on the order of $k^n$ cells. This dimensional growth is a key reason to use search-based and randomized methods rather than explicitly constructing all of $Q_{\mathrm{free}}$.
 
-**Visual placeholder:** The source chapter's illustration of a two-link arm and its configuration-space obstacle is useful for showing how workspace collision regions become forbidden regions in joint-angle space.
+The figure below shows how a workspace obstacle becomes a forbidden region in the two-link arm's joint-angle space. The shape of the region is illustrative, not computed.
 
 ![A two-link planar arm in a workspace with an obstacle and the corresponding forbidden region in joint-angle space](./two-link-configuration-space-obstacle.png)
 
@@ -86,7 +86,7 @@ The difficulty grows rapidly with the number of degrees of freedom. If each dime
 
 ### 3.1 Basic idea
 
-An artificial potential field assigns a scalar potential \(U(q)\) to each configuration. The goal attracts the robot, while obstacles repel it. The total field is additive:
+An artificial potential field assigns a scalar potential $U(q)$ to each configuration. The goal attracts the robot, while obstacles repel it. The total field is additive:
 
 $$
 U(q)=U_{\mathrm{att}}(q)+U_{\mathrm{rep}}(q).
@@ -99,18 +99,18 @@ F(q)=-\nabla U(q)
 =-\nabla U_{\mathrm{att}}(q)-\nabla U_{\mathrm{rep}}(q).
 $$
 
-Planning then becomes an optimization-like search: start at \(q_{\mathrm{init}}\) and repeatedly move in the direction of the resultant force.
+Planning then becomes an optimization-like search: start at $q_{\mathrm{init}}$ and repeatedly move in the direction of the resultant force.
 
 ### 3.2 Attractive potential
 
-Let \(\rho_f(q)=\|q-q_{\mathrm{final}}\|\) be the distance to the goal. A simple quadratic or parabolic-well potential is
+Let $\rho_f(q)=\|q-q_{\mathrm{final}}\|$ be the distance to the goal. A simple quadratic or parabolic-well potential is
 
 $$
 U_{\mathrm{att}}(q)=\frac{1}{2}\zeta\rho_f(q)^2
 =\frac{1}{2}\zeta\|q-q_{\mathrm{final}}\|^2,
 $$
 
-where \(\zeta>0\) scales the attraction. Its gradient and attractive force are
+where $\zeta>0$ scales the attraction. Its gradient and attractive force are
 
 $$
 \nabla U_{\mathrm{att}}(q)=\zeta(q-q_{\mathrm{final}}),
@@ -122,7 +122,7 @@ $$
 
 The force points toward the goal and its magnitude grows linearly with distance. Close to the goal, the force tends smoothly to zero, which is preferable to a constant-magnitude force with a discontinuity at the goal. Far from the goal, however, the quadratic force can become very large.
 
-A useful alternative combines a quadratic field near the goal with a conic (linear-in-distance) field farther away. For threshold \(d>0\),
+A useful alternative combines a quadratic field near the goal with a conic (linear-in-distance) field farther away. For threshold $d>0$,
 
 $$
 U_{\mathrm{att}}(q)=
@@ -132,11 +132,11 @@ U_{\mathrm{att}}(q)=
 \end{cases}
 $$
 
-The two pieces agree in value and gradient at \(\rho_f=d\). Thus attraction is smooth at the transition while its magnitude does not grow without bound with distance.
+The two pieces agree in value and gradient at $\rho_f=d$. Thus attraction is smooth at the transition while its magnitude does not grow without bound with distance.
 
 ### 3.3 Repulsive potential
 
-Let \(\rho(q)\) be the shortest distance from \(q\) to the nearest configuration-space obstacle boundary. Let \(\rho_0>0\) be the obstacle's distance of influence and \(\eta>0\) its repulsion gain. The repulsive potential is
+Let $\rho(q)$ be the shortest distance from $q$ to the nearest configuration-space obstacle boundary. Let $\rho_0>0$ be the obstacle's distance of influence and $\eta>0$ its repulsion gain. The repulsive potential is
 
 $$
 U_{\mathrm{rep}}(q)=
@@ -155,7 +155,7 @@ F_{\mathrm{rep}}(q)=
 \frac{1}{\rho(q)^2}\nabla\rho(q),
 $$
 
-and it is zero when \(\rho(q)>\rho_0\). For a smooth, convex obstacle region, if \(b\) is the closest point on its boundary, then
+and it is zero when $\rho(q)>\rho_0$. For a smooth, convex obstacle region, if $b$ is the closest point on its boundary, then
 
 $$
 \rho(q)=\|q-b\|,
@@ -165,17 +165,17 @@ $$
 
 This gradient points from the obstacle boundary toward the current configuration, so the repulsive force points away from the obstacle.
 
-For nonconvex obstacle sets, the nearest boundary point may change abruptly as \(q\) moves. Consequently, \(\rho\) may fail to be differentiable everywhere and the repulsive force can be discontinuous. One simple practical response described in the course is to avoid overlapping influence regions of distinct obstacles where possible.
+For nonconvex obstacle sets, the nearest boundary point may change abruptly as $q$ moves. Consequently, $\rho$ may fail to be differentiable everywhere and the repulsive force can be discontinuous. One simple practical response described in the course is to avoid overlapping influence regions of distinct obstacles where possible.
 
 ### 3.4 Gradient-descent planner
 
-At iteration \(i\), evaluate the resultant force and take a step in its normalized direction:
+At iteration $i$, evaluate the resultant force and take a step in its normalized direction:
 
 $$
 q_{i+1}=q_i+\alpha_i\frac{F(q_i)}{\|F(q_i)\|}.
 $$
 
-Here \(\alpha_i\) is the step size. It must be small enough to avoid stepping across an obstacle, but large enough to avoid excessive computation. In implementation, a stopping tolerance is more practical than exact equality:
+Here $\alpha_i$ is the step size. It must be small enough to avoid stepping across an obstacle, but large enough to avoid excessive computation. In implementation, a stopping tolerance is more practical than exact equality:
 
 $$
 \|q_i-q_{\mathrm{final}}\|<\varepsilon.
@@ -183,8 +183,8 @@ $$
 
 **Algorithm**
 
-1. Initialize \(q_0=q_{\mathrm{init}}\).
-2. Evaluate the attractive and repulsive forces at \(q_i\).
+1. Initialize $q_0=q_{\mathrm{init}}$.
+2. Evaluate the attractive and repulsive forces at $q_i$.
 3. If the goal tolerance is met, return the sequence of configurations.
 4. Otherwise, advance a step along the normalized resultant force.
 5. Repeat until the goal is reached or a failure/stagnation condition is detected.
@@ -195,13 +195,13 @@ Potential-field methods are simple and often fast, but the resultant field can h
 
 ### 4.1 Why work in the workspace?
 
-Computing the distance to configuration-space obstacles and its gradient can be difficult for articulated robots. Workspace distances in two or three dimensions are often easier to calculate. The alternative is to place artificial potentials on selected points of the robot in workspace \(W\), then map the induced forces back to the joints.
+Computing the distance to configuration-space obstacles and its gradient can be difficult for articulated robots. Workspace distances in two or three dimensions are often easier to calculate. The alternative is to place artificial potentials on selected points of the robot in workspace $W$, then map the induced forces back to the joints.
 
 A robot arm has finite volume, so evaluating a field over every point of every link would be costly. Instead, choose **control points**. For attractive fields, these might be link centers or the origins of the robot's Denavit–Hartenberg frames (excluding the fixed base frame). For repulsion, choose fixed points on the robot and, when needed, additional floating points near the obstacle.
 
 ### 4.2 Workspace attractive fields
 
-Let \(a_i(q)\) be the workspace position of attractive control point \(i\). Its target position is \(a_i(q_{\mathrm{final}})\). Define
+Let $a_i(q)$ be the workspace position of attractive control point $i$. Its target position is $a_i(q_{\mathrm{final}})$. Define
 
 $$
 r_i(q)=\|a_i(q)-a_i(q_{\mathrm{final}})\|.
@@ -231,7 +231,7 @@ When a sufficiently informative set of independent control points reaches its ta
 
 ### 4.3 Workspace repulsive fields and floating points
 
-For a repulsive control point \(a_j(q)\), let \(\rho(a_j(q))\) be its shortest distance to any workspace obstacle. Use the same inverse-distance potential form:
+For a repulsive control point $a_j(q)$, let $\rho(a_j(q))$ be its shortest distance to any workspace obstacle. Use the same inverse-distance potential form:
 
 $$
 U_{\mathrm{rep},j}(q)=
@@ -250,7 +250,7 @@ F_{\mathrm{rep},j}(q)=
 \frac{1}{\rho(a_j(q))^2}\nabla\rho(a_j(q)).
 $$
 
-If \(b\) is the closest point on the obstacle boundary, then
+If $b$ is the closest point on the obstacle boundary, then
 
 $$
 \nabla\rho(x)\big|_{x=a_j(q)}
@@ -269,7 +269,7 @@ Workspace forces must be converted into forces and torques on the robot's joints
 
 ### 5.1 Derivation using virtual work
 
-Let \(F_w\) be a workspace force applied at a control point and let \(F_q\) be the corresponding generalized joint force vector (torques for revolute joints and forces for prismatic joints). For a virtual displacement, the principle of virtual work gives
+Let $F_w$ be a workspace force applied at a control point and let $F_q$ be the corresponding generalized joint force vector (torques for revolute joints and forces for prismatic joints). For a virtual displacement, the principle of virtual work gives
 
 $$
 F_w^T\delta x=F_q^T\delta q.
@@ -281,7 +281,7 @@ $$
 \delta x=J(q)\delta q,
 $$
 
-where \(J(q)\) is the Jacobian mapping joint displacements to the control point's workspace displacement. Substituting,
+where $J(q)$ is the Jacobian mapping joint displacements to the control point's workspace displacement. Substituting,
 
 $$
 F_w^T J(q)\delta q=F_q^T\delta q.
@@ -297,7 +297,7 @@ The transpose Jacobian therefore maps workspace forces to generalized joint forc
 
 ### 5.2 Example: a planar rigid body
 
-Suppose a rigid body has configuration \(q=(x,y,\theta)\), and a point has local coordinates \((a_x,a_y)\). Its world coordinates are
+Suppose a rigid body has configuration $q=(x,y,\theta)$, and a point has local coordinates $(a_x,a_y)$. Its world coordinates are
 
 $$
 a(q)=
@@ -317,7 +317,7 @@ J_a(q)=
 \end{bmatrix}.
 $$
 
-For workspace force \(F_w=(F_x,F_y)^T\), the generalized force is
+For workspace force $F_w=(F_x,F_y)^T$, the generalized force is
 
 $$
 F_q=J_a(q)^T F_w
@@ -337,11 +337,11 @@ F_x(-a_x\sin\theta-a_y\cos\theta)
 +F_y(a_x\cos\theta-a_y\sin\theta).
 $$
 
-The third component is the torque about the body's origin. It agrees with the mechanics relation \(\tau=r\times F\), with all vectors expressed in a common coordinate frame.
+The third component is the torque about the body's origin. It agrees with the mechanics relation $\tau=r\times F$, with all vectors expressed in a common coordinate frame.
 
 ### 5.3 Example: two-link planar arm
 
-For link lengths \(l_1,l_2\), the positions of the two joint-frame origins are
+For link lengths $l_1,l_2$, the positions of the two joint-frame origins are
 
 $$
 a_1(q)=
@@ -357,7 +357,7 @@ l_1\sin\theta_1+l_2\sin(\theta_1+\theta_2)
 \end{bmatrix}.
 $$
 
-Writing \(c_1=\cos\theta_1\), \(s_1=\sin\theta_1\), \(c_{12}=\cos(\theta_1+\theta_2)\), and \(s_{12}=\sin(\theta_1+\theta_2)\), the Jacobians are
+Writing $c_1=\cos\theta_1$, $s_1=\sin\theta_1$, $c_{12}=\cos(\theta_1+\theta_2)$, and $s_{12}=\sin(\theta_1+\theta_2)$, the Jacobians are
 
 $$
 J_{a_1}=
@@ -385,9 +385,9 @@ Do not add workspace forces first and then map their sum through one Jacobian if
 
 ### 5.4 Design choices for the workspace planner
 
-- \(\zeta_i\) sets the attractive influence of control point \(i\). Unequal gains can create a “follow-the-leader” motion: one point moves toward its target first, and the rest of the robot reorients afterward.
-- \(\eta_j\) sets the repulsive influence of control point \(j\). An obstacle close to the goal may need a smaller gain so it does not overwhelm attraction to the goal.
-- \(\rho_0\) sets an obstacle's influence radius. It can vary by obstacle; choosing it carefully can avoid repulsion at the goal and reduce overlapping influence regions.
+- $\zeta_i$ sets the attractive influence of control point $i$. Unequal gains can create a “follow-the-leader” motion: one point moves toward its target first, and the rest of the robot reorients afterward.
+- $\eta_j$ sets the repulsive influence of control point $j$. An obstacle close to the goal may need a smaller gain so it does not overwhelm attraction to the goal.
+- $\rho_0$ sets an obstacle's influence radius. It can vary by obstacle; choosing it carefully can avoid repulsion at the goal and reduce overlapping influence regions.
 
 The planner then uses the same normalized gradient-descent update as before, but with the resultant generalized force obtained from workspace control points.
 
@@ -402,18 +402,18 @@ Potential fields can trap a planner at a local minimum. The **Randomized Potenti
 3. Execute a random walk to move away from the suspected local minimum.
 4. Resume gradient descent from the random-walk endpoint.
 
-A stagnation heuristic can test whether several successive iterates are all within a tolerance \(\epsilon\) of one another. This is evidence of being stuck, not a mathematical proof.
+A stagnation heuristic can test whether several successive iterates are all within a tolerance $\epsilon$ of one another. This is evidence of being stuck, not a mathematical proof.
 
 ### 6.2 Random-walk step and scale
 
-For \(q=(q_1,\ldots,q_n)\), one random step can be generated by adding or subtracting a small fixed amount in each coordinate:
+For $q=(q_1,\ldots,q_n)$, one random step can be generated by adding or subtracting a small fixed amount in each coordinate:
 
 $$
 q_{\mathrm{next}}=
 (q_1\pm v_1,\ldots,q_n\pm v_n).
 $$
 
-The walk consists of \(t\) such steps. The original method discussed in the chapter uses random signs for the coordinate changes. The scale \(v_i\) and number of steps \(t\) determine how far the planner is likely to move. Under independent, zero-mean step assumptions, the displacement variance grows proportionally to \(t v_i^2\). The chapter suggests estimating a useful walk scale from the local potential variation or determining it empirically.
+The walk consists of $t$ such steps. The original method discussed in the chapter uses random signs for the coordinate changes. The scale $v_i$ and number of steps $t$ determine how far the planner is likely to move. Under independent, zero-mean step assumptions, the displacement variance grows proportionally to $t v_i^2$. The chapter suggests estimating a useful walk scale from the local potential variation or determining it empirically.
 
 Randomization improves the chance of escaping a local minimum, but it does not make every finite run guaranteed to find a path. A random walk also needs collision checking and appropriate handling of joint limits or other configuration constraints.
 
@@ -425,7 +425,7 @@ A **probabilistic roadmap** is a graph approximating connectivity in free config
 
 The construction has four main stages:
 
-1. Sample configurations in \(Q\) and discard those in collision.
+1. Sample configurations in $Q$ and discard those in collision.
 2. Connect nearby samples using a local planner, keeping only collision-free connections.
 3. Enhance the roadmap if it has disconnected components, especially around narrow passages.
 4. Connect the start and goal to the roadmap, search the graph, and smooth the resulting path.
@@ -434,13 +434,13 @@ The construction has four main stages:
 
 ### 7.2 Sampling free configurations
 
-The simplest method samples configurations uniformly at random and rejects those in \(Q_O\). The weakness is that the number of samples in a region is proportional to that region's volume. A narrow but essential passage may receive few or no samples. This is the **narrow-passage problem**.
+The simplest method samples configurations uniformly at random and rejects those in $Q_O$. The weakness is that the number of samples in a region is proportional to that region's volume. A narrow but essential passage may receive few or no samples. This is the **narrow-passage problem**.
 
 More sophisticated sampling strategies can target difficult regions. The course also describes an enhancement phase that adds samples around under-connected parts of the roadmap.
 
 ### 7.3 Connecting neighboring configurations
 
-For each node, attempt to connect its \(k\) nearest neighbors, where \(k\) is a design parameter. “Nearest” depends on the distance measure. The chapter lists four useful choices:
+For each node, attempt to connect its $k$ nearest neighbors, where $k$ is a design parameter. “Nearest” depends on the distance measure. The chapter lists four useful choices:
 
 **Euclidean norm in configuration space**
 
@@ -454,14 +454,14 @@ $$
 d_\infty(q,q')=\max_i|q_i'-q_i|.
 $$
 
-**Euclidean workspace distance over reference points \(A\)**
+**Euclidean workspace distance over reference points $A$**
 
 $$
 d_{W,2}(q,q')=
 \left(\sum_{p\in A}\|p(q')-p(q)\|^2\right)^{1/2}.
 $$
 
-**Infinity workspace distance over reference points \(A\)**
+**Infinity workspace distance over reference points $A$**
 
 $$
 d_{W,\infty}(q,q')=\max_{p\in A}\|p(q')-p(q)\|.
@@ -488,7 +488,7 @@ These are heuristics: they improve the chance of connectivity but do not guarant
 
 To answer a query:
 
-1. Use the local planner to connect \(q_{\mathrm{init}}\) and \(q_{\mathrm{final}}\) to suitable roadmap nodes.
+1. Use the local planner to connect $q_{\mathrm{init}}$ and $q_{\mathrm{final}}$ to suitable roadmap nodes.
 2. Search the graph for a route between the added start and goal connections.
 3. If a route is found, simplify it.
 
@@ -500,9 +500,9 @@ PRMs are particularly useful when the environment is fixed and many path queries
 
 | Method | Main representation | Strength | Main limitation |
 | --- | --- | --- | --- |
-| Explicit configuration-space construction | Explicit forbidden and free regions in \(Q\) | Geometric interpretation; can support systematic planning | Representation and computation grow rapidly with dimension |
-| Configuration-space potential field | Scalar potential directly on \(Q\) | Conceptually simple; follows local gradient | Distance gradients can be hard to compute; local minima |
-| Workspace potential field | Potentials at robot control points in \(W\) | Workspace distances are often easier to compute | Sparse control points may miss link collisions; requires Jacobians |
+| Explicit configuration-space construction | Explicit forbidden and free regions in $Q$ | Geometric interpretation; can support systematic planning | Representation and computation grow rapidly with dimension |
+| Configuration-space potential field | Scalar potential directly on $Q$ | Conceptually simple; follows local gradient | Distance gradients can be hard to compute; local minima |
+| Workspace potential field | Potentials at robot control points in $W$ | Workspace distances are often easier to compute | Sparse control points may miss link collisions; requires Jacobians |
 | RPP | Potential descent plus random walks | Can escape some local minima | Heuristic stagnation detection and random-walk parameters |
 | PRM | Graph of sampled free configurations | Reusable for many queries in a fixed environment | Narrow passages may be missed; connectivity depends on samples and local planner |
 
@@ -541,14 +541,14 @@ The chapter's broader lesson is that practical motion planning balances geometri
 
 | Concept | Equation |
 | --- | --- |
-| Configuration-space obstacle | \(Q_O=\{q\in Q\mid A(q)\cap O\ne\varnothing\}\) |
-| Free configuration space | \(Q_{\mathrm{free}}=Q\setminus Q_O\) |
-| Total potential | \(U=U_{\mathrm{att}}+U_{\mathrm{rep}}\) |
-| Resultant potential force | \(F=-\nabla U\) |
-| Quadratic attractive potential | \(U_{\mathrm{att}}=\frac12\zeta\|q-q_{\mathrm{final}}\|^2\) |
-| Gradient-descent step | \(q_{i+1}=q_i+\alpha_i F(q_i)/\|F(q_i)\|\) |
-| Workspace-to-joint force mapping | \(F_q=J^T F_w\) |
-| PRM configuration-space distance | \(d_2(q,q')=(\sum_i(q_i'-q_i)^2)^{1/2}\) |
+| Configuration-space obstacle | $Q_O=\{q\in Q\mid A(q)\cap O\ne\varnothing\}$ |
+| Free configuration space | $Q_{\mathrm{free}}=Q\setminus Q_O$ |
+| Total potential | $U=U_{\mathrm{att}}+U_{\mathrm{rep}}$ |
+| Resultant potential force | $F=-\nabla U$ |
+| Quadratic attractive potential | $U_{\mathrm{att}}=\frac12\zeta\Vert q-q_{\mathrm{final}}\Vert ^2$ |
+| Gradient-descent step | $q_{i+1}=q_i+\alpha_i F(q_i)/\Vert F(q_i)\Vert $ |
+| Workspace-to-joint force mapping | $F_q=J^T F_w$ |
+| PRM configuration-space distance | $d_2(q,q')=(\sum_i(q_i'-q_i)^2)^{1/2}$ |
 
 ## 12. Chapter synthesis
 

@@ -221,9 +221,9 @@ Feature 1
 
 Therefore:
 
-\[
+$$
 \boxed{\text{smallest valid index} = 2}
-\]
+$$
 
 ---
 

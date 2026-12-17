@@ -3,7 +3,7 @@ title: "Explanation of Code"
 order: 1
 --- 
 
-The assignment requires us to find the minimum \(n\), verify a unique greedy root, show non-zero greedy error, show a zero-error alternative tree, and verify all smaller sizes. 
+The assignment requires us to find the minimum $n$, verify a unique greedy root, show non-zero greedy error, show a zero-error alternative tree, and verify all smaller sizes. 
 
 ---
 
@@ -587,7 +587,7 @@ n = 9
 
 it stops.
 
-So **your result means the first valid construction found by this search is at \(n=9\)**.
+So **your result means the first valid construction found by this search is at $n=9$**.
 
 ---
 

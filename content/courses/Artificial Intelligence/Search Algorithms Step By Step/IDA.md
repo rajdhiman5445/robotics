@@ -623,7 +623,7 @@ This is probably the most useful comparison.
 |                | A*                                 | IDA*                                                |
 | -------------- | ---------------------------------- | --------------------------------------------------- |
 | Search style   | Best-first                         | DFS                                                 |
-| Uses           | \(g+h\)                            | \(g+h\)                                             |
+| Uses           | $g+h$                            | $g+h$                                             |
 | Main structure | Priority queue                     | DFS/path                                            |
 | Memory         | Large                              | Small                                               |
 | Repeats work?  | Less                               | Yes                                                 |
