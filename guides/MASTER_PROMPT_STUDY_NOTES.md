@@ -21,18 +21,32 @@ The goal is understanding. Don't write a slide-by-slide transcript or a short su
 
 ## Output
 
-- One `.md` file in the topic's folder under `content/courses/<Course>/<Topic>/`, named in lowercase with hyphens (`path-planning-and-collision-avoidance.md`).
-- Frontmatter with `title`, `description`, numeric `order` and `tags`, exactly as the formatting guide §2 specifies.
-- Image files in the same folder, named exactly as the manifest lists them (§6).
-- Separately, in your reply and **not** in the file: the image manifest, the coverage map and the handoff note (§8).
+Deliver everything in **one response**: the chapter and its images together, packed in a single zip file that can be unzipped straight into the topic's folder.
 
-## Work in three stages
+```text
+path-planning.zip
+└── path-planning/                              ← unzips into content/courses/<Course>/<Topic>/
+    ├── path-planning-and-collision-avoidance.md
+    ├── two-link-configuration-space-obstacle.png
+    ├── workspace-control-points.png
+    └── probabilistic-roadmap-construction.png
+```
 
-1. **Write the chapter** with image references, and produce the manifest and the coverage map.
-2. **Produce the images** listed in the manifest, using the exact filenames.
-3. **Verify:** run every check in the formatting guide §10, look at the built page, fix what you find and check again.
+- **One `.md` file,** named in lowercase with hyphens, with frontmatter containing `title`, `description`, numeric `order` and `tags`, exactly as the formatting guide §2 specifies.
+- **Every image the chapter references,** next to the `.md` file (no subfolders), named exactly as in the chapter and the manifest (§6).
+- **Nothing else in the zip.** Every `.md` file in that folder becomes a public page, so the manifest, the coverage map and the handoff note go in your reply (§8), not in the zip.
 
-Don't report a stage as done until it is. If you can only do stage 1, say so plainly. A missing image file makes the whole site build fail, so never leave a reference to an image that doesn't exist yet in a committed note.
+If you can't create a zip, attach the `.md` file and each image as separate files with their final names. If you can't generate images at all, say so at the top of your reply and list the missing files. A missing image makes the whole site build fail, so the note can't be published until they exist.
+
+## Work in one pass
+
+1. **Read the source and plan:** the coverage map (§1) and the image manifest (§6).
+2. **Write the chapter** with its image references.
+3. **Make the images in the same response,** straight from the manifest. Don't stop after the text and wait to be asked for them.
+4. **Check everything:** the content checks in §8 and every check in the formatting guide §10 that you can run, then fix what you find.
+5. **Pack the zip,** and confirm that every image referenced in the `.md` file is in it, with the exact name and capitalisation.
+
+Don't report a step as done until it is.
 
 ## 1. Read everything first
 
@@ -129,6 +143,21 @@ The images sit on the site's dark page, so they must match it.
 - Hand-drawn shapes (configuration-space regions, example plots) are illustrative. Say so in the text, and don't present them as computed results.
 - Use exact source data for anything quantitative. If you don't have the data, make the plot qualitative and label it that way.
 
+### Producing the image files
+
+Make the images in the same response as the chapter, using whichever way is quicker:
+
+- **One image per figure,** each generated at its final size; or
+- **One combined sheet** with all the figures laid out in a grid on the `#1A1715` background, with clear empty space between them, **then cropped into separate files.** Never deliver the sheet itself or reference it in the chapter.
+
+When cropping or saving each file:
+
+- **Crop to the figure:** keep everything that belongs to it (all labels, arrows, panel letters and legends), plus an even margin of about 24 px on every side. No part of a neighbouring figure, and no stray edges or gridlines from the sheet.
+- **Name it exactly as the manifest says:** lowercase with hyphens, `.png`, matching the `.md` reference character for character.
+- **Keep it sharp:** at least 1200 px wide for full-width figures. Don't upscale a small crop; generate it larger instead.
+- **Keep the background:** solid `#1A1715` all the way to the edge, not transparent and not white.
+- **Look at each final file** before packing it, and check it against its manifest entry: the right content, the right number of each element, labels spelled correctly, nothing cut off.
+
 ## 7. Formatting
 
 Follow `guides/MARKDOWN_FORMATTING_GUIDE.md` exactly. The rules most often broken in this repository:
@@ -150,12 +179,16 @@ Follow `guides/MARKDOWN_FORMATTING_GUIDE.md` exactly. The rules most often broke
 - No filler, repetition, or unexplained notation.
 
 **Formatting**
-- Every check in the formatting guide §10 has passed, and the built page has been looked at, including at phone width.
+- Every check in the formatting guide §10 that you can run has passed. If you can't run the site build or view the page (for example, working outside the repository), say which checks were skipped; they'll be run after unzipping.
 
-**Handoff note (in your reply):**
-1. The files created or changed.
+**Package**
+- The zip contains the `.md` file and every image it references, all in one flat folder, with nothing else.
+- Every `](./…)` reference in the `.md` file matches a file in the zip exactly.
+
+**Handoff note (in your reply, not in the zip):**
+1. The zip's contents, and the folder it should be unzipped into.
 2. The coverage map.
-3. The image manifest, marking each image as done or pending.
+3. The image manifest, marking each image as included or missing.
 4. Which checks ran, and their results.
 5. Open issues: unreadable source passages, unverified claims, illustrative figures, and any disagreement between the source and outside references.
 
