@@ -7,6 +7,15 @@ A personal reading library built with Astro. `content/` is the source of truth: 
 - Don't edit, move or rename existing content outside `content/dsa/` unless asked.
 - Don't commit `node_modules/`, `dist/`, `.astro/` or `.vercel/`.
 
+## Course notes
+
+When writing or fixing course notes, follow `guides/MASTER_PROMPT_STUDY_NOTES.md` (content) and `guides/MARKDOWN_FORMATTING_GUIDE.md` (formatting, plus the checks in its §10). The rules people break most often here:
+
+- Inline math is `$…$` and display math is `$$…$$`. `\(…\)` and `\[…\]` show up as raw text.
+- No `#` title line, because the title comes from the frontmatter. No math in headings.
+- No `|` inside math in table cells; write `\lVert…\rVert`.
+- Every `.md` under `content/` is published, so keep guides and drafts out of it.
+
 ## DSA section (`content/dsa/`)
 
 Interview prep in Python, grouped by pattern. Lists like the NeetCode 150 and the Blind 75 are a source of good problems, not a fixed syllabus, so don't name them on the pages. Claude writes the content. The user reads it and solves the problems on LeetCode.
