@@ -1,6 +1,6 @@
 ---
 title: Two Sum
-description: Easy · Arrays & Hashing · NeetCode 150
+description: Easy · Arrays & Hashing
 order: 3
 tags:
   - dsa
@@ -8,7 +8,7 @@ tags:
   - easy
 pattern: arrays-hashing
 difficulty: easy
-source: nc150
+source: core
 leetcode: https://leetcode.com/problems/two-sum/
 status: todo
 last_reviewed:

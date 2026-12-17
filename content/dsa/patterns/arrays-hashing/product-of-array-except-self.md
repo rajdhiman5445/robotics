@@ -1,6 +1,6 @@
 ---
 title: Product of Array Except Self
-description: Medium · Arrays & Hashing · NeetCode 150
+description: Medium · Arrays & Hashing
 order: 7
 tags:
   - dsa
@@ -8,7 +8,7 @@ tags:
   - medium
 pattern: arrays-hashing
 difficulty: medium
-source: nc150
+source: core
 leetcode: https://leetcode.com/problems/product-of-array-except-self/
 status: todo
 last_reviewed:

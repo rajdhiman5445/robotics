@@ -1,6 +1,6 @@
 ---
 title: Group Anagrams
-description: Medium · Arrays & Hashing · NeetCode 150
+description: Medium · Arrays & Hashing
 order: 4
 tags:
   - dsa
@@ -8,7 +8,7 @@ tags:
   - medium
 pattern: arrays-hashing
 difficulty: medium
-source: nc150
+source: core
 leetcode: https://leetcode.com/problems/group-anagrams/
 status: todo
 last_reviewed:

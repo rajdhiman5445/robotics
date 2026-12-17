@@ -1,6 +1,6 @@
 ---
 title: Valid Anagram
-description: Easy · Arrays & Hashing · NeetCode 150
+description: Easy · Arrays & Hashing
 order: 2
 tags:
   - dsa
@@ -8,7 +8,7 @@ tags:
   - easy
 pattern: arrays-hashing
 difficulty: easy
-source: nc150
+source: core
 leetcode: https://leetcode.com/problems/valid-anagram/
 status: todo
 last_reviewed:

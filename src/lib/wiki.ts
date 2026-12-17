@@ -109,7 +109,7 @@ export const mainSections: Array<{
   {
     key: 'dsa',
     label: 'DSA',
-    description: 'Interview prep in Python: NeetCode 150, grouped by pattern.',
+    description: 'Interview prep in Python, grouped by pattern.',
   },
   {
     key: 'projects',

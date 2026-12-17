@@ -1,6 +1,6 @@
 ---
 title: Encode and Decode Strings
-description: Medium · Arrays & Hashing · NeetCode 150
+description: Medium · Arrays & Hashing
 order: 6
 tags:
   - dsa
@@ -8,7 +8,7 @@ tags:
   - medium
 pattern: arrays-hashing
 difficulty: medium
-source: nc150
+source: core
 leetcode: https://leetcode.com/problems/encode-and-decode-strings/
 status: todo
 last_reviewed:

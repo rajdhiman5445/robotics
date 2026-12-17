@@ -9,11 +9,11 @@ A personal reading library built with Astro. `content/` is the source of truth: 
 
 ## DSA section (`content/dsa/`)
 
-Interview prep in Python, following the NeetCode 150 grouped by pattern. Claude writes the content. The user reads it and solves the problems on LeetCode.
+Interview prep in Python, grouped by pattern. Lists like the NeetCode 150 and the Blind 75 are a source of good problems, not a fixed syllabus, so don't name them on the pages. Claude writes the content. The user reads it and solves the problems on LeetCode.
 
 ```
 content/dsa/
-  index.md                 roadmap: one table row per pattern, in NeetCode order
+  index.md                 roadmap: one table row per pattern, in learning order
   how-to-think.md          the 6-step checklist
   progress.md              dated log of recaps, under "## Log"
   patterns/<pattern-slug>/
@@ -29,12 +29,12 @@ Frontmatter, in this order:
 
 ```yaml
 title: Two Sum
-description: Easy · Arrays & Hashing · NeetCode 150
+description: Easy · Arrays & Hashing
 order: 3                     # position in the pattern's ladder
 tags: [dsa, <pattern-slug>, <difficulty>]   # written as a block list, like the rest of the site
 pattern: <pattern-slug>
 difficulty: easy | medium | hard
-source: nc150                # or "custom"
+source: core                 # core = part of the ladder; custom = added by the user
 leetcode: https://leetcode.com/problems/<slug>/
 status: todo                 # todo | solved
 last_reviewed:               # empty, or YYYY-MM-DD
@@ -73,6 +73,6 @@ recap: <problem> | <pattern> | <time> | tripped: <what> | insight: <line>
 
 1. Take the first row of the roadmap table in `content/dsa/index.md` that has no link.
 2. Create `content/dsa/patterns/<pattern-slug>/index.md`. Set `order` to the pattern's roadmap number. Use the same lesson sections as Arrays & Hashing: Intuition, Signals in the question, a worked example traced in a table (not one of the ladder problems), Templates (commented Python), Variants, Common mistakes, and a Problem ladder table with links.
-3. Create one problem page per NeetCode 150 problem in that pattern, in NeetCode order, in the format above. If you're unsure of the exact problem list, ask instead of guessing.
+3. Choose the ladder: usually 5–15 classic problems for the pattern, ordered easy to hard so each one adds a single new idea. Well-known lists (NeetCode 150, Blind 75) are a good starting point, but swap or add problems where that teaches the pattern better. Create one problem page per problem, in the format above, and list the chosen problems in the summary so the user can change them.
 4. Turn the pattern's roadmap row into a link to `/dsa/patterns/<pattern-slug>/overview/`.
 5. Test every solution, run `npm run build`, and summarize the change for the user.
